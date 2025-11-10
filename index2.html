@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HAVN | Nutrition Consultation</title>
+  <style>
+    /* ==== RESET ==== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #000;
+      color: #fff;
+      line-height: 1.6;
+    }
+
+    /* ==== NAVBAR ==== */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #000;
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid #222;
+    }
+
+    .nav-logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      cursor: pointer;
+      color: #fff;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links li {
+      cursor: pointer;
+      color: #fff;
+      transition: color 0.3s;
+    }
+
+    .nav-links li:hover {
+      color: #4ADE80;
+    }
+
+    /* ==== HERO SECTION ==== */
+    #hero {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      min-height: 90vh;
+      padding: 2rem;
+      background: linear-gradient(180deg, #000 60%, #111);
+    }
+
+    #hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    #hero p {
+      max-width: 600px;
+      margin: 0 auto 1.5rem;
+      font-size: 1.1rem;
+    }
+
+    .cta-btn {
+      background: #4ADE80;
+      color: #000;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    .cta-btn:hover {
+      background: #22C55E;
+    }
+
+    /* ==== ABOUT SECTION ==== */
+    #about {
+      padding: 4rem 2rem;
+      text-align: center;
+      background: #111;
+    }
+
+    #about h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    #about p {
+      max-width: 700px;
+      margin: 0.5rem auto;
+      font-size: 1.05rem;
+    }
+
+    /* ==== PRODUCTS SECTION ==== */
+    #products {
+      padding: 4rem 2rem;
+      text-align: center;
+      background: #000;
+    }
+
+    #products h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    #products p {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* ==== BOOKING SECTION ==== */
+    #book {
+      padding: 4rem 2rem;
+      text-align: center;
+      background: #111;
+    }
+
+    #book h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    form {
+      max-width: 500px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    input, select, textarea {
+      padding: 0.75rem;
+      border: none;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      width: 100%;
+    }
+
+    /* Dropdown styling fix 🖤 */
+    select, select option {
+      background-color: #000;
+      color: #fff;
+    }
+
+    select:focus {
+      outline: none;
+      border: 1px solid #444;
+    }
+
+    button {
+      background: #4ADE80;
+      color: #000;
+      padding: 0.75rem;
+      border: none;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #22C55E;
+    }
+
+    /* ==== NGO SECTION ==== */
+    #ngo {
+      background: #000;
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+
+    #ngo h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    #ngo p {
+      max-width: 650px;
+      margin: 0.5rem auto;
+    }
+
+    /* ==== FOOTER ==== */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background: #111;
+      color: #aaa;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==== NAVBAR ==== -->
+  <nav class="navbar">
+    <div class="nav-logo" onclick="scrollToSection('hero')">HAVN</div>
+    <ul class="nav-links">
+      <li onclick="scrollToSection('about')">About</li>
+      <li onclick="scrollToSection('products')">Products</li>
+      <li onclick="scrollToSection('book')">Book</li>
+      <li onclick="scrollToSection('ngo')">NGO</li>
+    </ul>
+  </nav>
+
+  <!-- ==== HERO SECTION ==== -->
+  <section id="hero">
+    <h1>Welcome to HAVN</h1>
+    <p>Your safe space for compassionate, evidence-based nutrition guidance. Book a consultation and let’s build your wellness journey together.</p>
+    <a href="#book" class="cta-btn">Book a Session</a>
+  </section>
+
+  <!-- ==== ABOUT ==== -->
+  <section id="about">
+    <h2>About HAVN</h2>
+    <p>
+      HAVN is more than a consultation service — it's a place of safety and transformation.  
+      With over <strong>5 years of nutritional consulting</strong> and <strong>2 years of clinical practice</strong>, I help individuals and organizations achieve sustainable health goals through practical, science-based solutions.
+    </p>
+    <p>
+      From child nutrition to maternal health, weight management, and community interventions, HAVN is designed to meet your unique journey with empathy and expertise.
+    </p>
+  </section>
+
+  <!-- ==== PRODUCTS (Placeholder) ==== -->
+  <section id="products">
+    <h2>Our Products</h2>
+    <p>Coming soon — curated nutritional tools, guides, and resources to support your wellness journey.</p>
+  </section>
+
+  <!-- ==== BOOKING FORM ==== -->
+  <section id="book">
+    <h2>Book a Consultation</h2>
+    <form action="https://formspree.io/f/your_form_id" method="POST">
+      <input type="text" name="name" placeholder="Full Name" required>
+      <input type="email" name="email" placeholder="Email Address" required>
+      <select name="clientType" required>
+        <option value="" disabled selected>Select Client Type</option>
+        <option value="child">Child</option>
+        <option value="expecting">Expecting Mother</option>
+        <option value="postnatal">Postnatal Mother</option>
+        <option value="weight-loss">Weight Loss Journey</option>
+        <option value="regular">Regular</option>
+      </select>
+      <textarea name="message" rows="4" placeholder="Additional information..."></textarea>
+      <button type="submit">Submit</button>
+    </form>
+  </section>
+
+  <!-- ==== NGO CONSULTATION ==== -->
+  <section id="ngo">
+    <h2>Partner With HAVN</h2>
+    <p>
+      We collaborate with NGOs, schools, and community groups to address real nutrition challenges — from malnutrition assessments to educational programs and tailored intervention plans.
+    </p>
+    <p>
+      If your organization needs expert support on nutrition programs, community sensitization, or menu planning, book a specialized NGO consultation below.
+    </p>
+    <a href="https://forms.gle/YOUR_GOOGLE_FORM_LINK" target="_blank" class="cta-btn">Book NGO Consultation</a>
+  </section>
+
+  <!-- ==== FOOTER ==== -->
+  <footer>
+    © 2025 HAVN Nutrition • All Rights Reserved
+  </footer>
+
+  <script>
+    function scrollToSection(id) {
+      document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,456 @@
+<!-- ===== BMI + Maintenance Integration ===== -->
+<section class="bmi-section">
+  <h2>💪 Track Your BMI</h2>
+  <p class="muted">Let’s see where you stand. Enter your details below:</p>
+
+  <div class="row">
+    <div class="col">
+      <label for="weight">Weight (kg)</label>
+      <input type="number" id="weight" placeholder="e.g. 70">
+    </div>
+    <div class="col">
+      <label for="height">Height (cm)</label>
+      <input type="number" id="height" placeholder="e.g. 165">
+    </div>
+  </div>
+
+  <button id="calc-bmi" class="cta">Calculate BMI</button>
+  <p id="bmi-result" class="muted"></p>
+
+  <!-- Hidden Maintenance Button -->
+  <button id="toggle-maintenance" class="cta-small hidden">
+    🎯 I’ve reached my goal — show maintenance plan
+  </button>
+</section>
+
+<!-- ===== Maintenance Section ===== -->
+<section id="weight-maintenance" class="optional-section hidden">
+  <h2>🌿 Weight Maintenance & Long-Term Wellness</h2>
+  <p class="muted">
+    Congrats on reaching your goal! Let’s create a plan that keeps you there — strong, balanced, and consistent.
+  </p>
+
+  <form id="maintenance-form">
+    <div class="row">
+      <div class="col">
+        <label>Current weight (kg)</label>
+        <input type="number" name="current_weight" step="0.1">
+      </div>
+      <div class="col">
+        <label>Target maintenance range (kg)</label>
+        <input type="text" name="target_range" placeholder="e.g. 66–70">
+      </div>
+    </div>
+
+    <div class="section">
+      <label>Confidence in maintaining your weight?</label>
+      <select name="confidence">
+        <option value="">Select</option>
+        <option>Very confident</option>
+        <option>Somewhat confident</option>
+        <option>Need extra support</option>
+      </select>
+    </div>
+
+    <div class="section">
+      <label>Challenges that may affect maintenance?</label>
+      <textarea name="challenges" rows="3" placeholder="E.g., stress, travel, social eating..."></textarea>
+    </div>
+
+    <div class="section">
+      <label>Preferred follow-up frequency</label>
+      <select name="followup">
+        <option value="">Select</option>
+        <option>Weekly</option>
+        <option>Bi-weekly</option>
+        <option>Monthly</option>
+      </select>
+    </div>
+
+    <div class="actions">
+      <button type="button" id="maintenance-save" class="cta">Save Plan</button>
+      <button type="button" id="maintenance-cancel" class="link-btn">Close</button>
+    </div>
+  </form>
+</section>
+
+<!-- ===== Styles ===== -->
+<style>
+  :root {
+    --bg:#0b0b0c; --card:#0f1720; --muted:#9aa4b2; --accent:#00d4ff; --white:#ffffff;
+    --radius:14px; --gap:18px;
+  }
+
+  .bmi-section, .optional-section {
+    background: var(--card);
+    padding: 20px;
+    border-radius: var(--radius);
+    margin: 20px auto;
+    color: var(--white);
+    max-width: 800px;
+    transition: all 0.5s ease;
+  }
+
+  label { display:block; margin-bottom:6px; color:var(--white); }
+  input, select, textarea {
+    width:100%; padding:10px; border-radius:8px;
+    background:#0b1118; border:1px solid #1e2833;
+    color:var(--white);
+  }
+
+  .row { display:flex; gap:var(--gap); flex-wrap:wrap; }
+  .col { flex:1; min-width:150px; }
+  .muted { color:var(--muted); }
+
+  .cta, .cta-small {
+    background:linear-gradient(90deg, var(--accent), #7c3aed);
+    color:var(--bg);
+    border:none;
+    border-radius:10px;
+    padding:10px 18px;
+    margin-top:12px;
+    cursor:pointer;
+    font-weight:600;
+    transition:all 0.6s ease;
+  }
+
+  .cta:hover, .cta-small:hover {
+    color:var(--white);
+    transform:translateY(-3px);
+    box-shadow:0 8px 20px rgba(124,58,237,0.25);
+  }
+
+  .hidden { display:none; }
+
+  .optional-section.hidden {
+    opacity:0;
+    transform:translateY(-10px);
+    max-height:0;
+    overflow:hidden;
+    transition:all .5s ease;
+  }
+
+  .optional-section:not(.hidden) {
+    opacity:1;
+    transform:translateY(0);
+    max-height:1800px;
+  }
+
+  .actions {
+    display:flex; gap:10px; margin-top:12px;
+  }
+
+  .link-btn {
+    background:none; color:var(--accent);
+    border:none; cursor:pointer;
+    text-decoration:underline;
+  }
+</style>
+
+<!-- ===== Script ===== -->
+<script>
+  const calcBtn = document.getElementById('calc-bmi');
+  const result = document.getElementById('bmi-result');
+  const toggleBtn = document.getElementById('toggle-maintenance');
+  const section = document.getElementById('weight-maintenance');
+  const cancelBtn = document.getElementById('maintenance-cancel');
+
+  calcBtn.addEventListener('click', () => {
+    const w = parseFloat(document.getElementById('weight').value);
+    const h = parseFloat(document.getElementById('height').value) / 100;
+    if(!w || !h) {
+      result.textContent = "Please enter both weight and height.";
+      return;
+    }
+
+    const bmi = (w / (h * h)).toFixed(1);
+    result.textContent = `Your BMI is ${bmi}.`;
+
+    if(bmi >= 22 && bmi <= 26){
+      result.textContent += " ✅ You're within a healthy range!";
+      toggleBtn.classList.remove('hidden');
+      toggleBtn.scrollIntoView({behavior:'smooth'});
+    } else {
+      result.textContent += " ⚠️ Keep going — you're almost there!";
+      toggleBtn.classList.add('hidden');
+      section.classList.add('hidden');
+    }
+  });
+
+  toggleBtn.addEventListener('click', () => {
+    section.classList.toggle('hidden');
+    section.scrollIntoView({behavior:'smooth'});
+  });
+
+  cancelBtn.addEventListener('click', () => {
+    section.classList.add('hidden');
+  });
+</script>
+
+
+<!-- ===== BMI + Maintenance Integration ===== -->
+<section class="bmi-section">
+  <h2>💪 Track Your BMI</h2>
+  <p class="muted">Let’s see where you stand. Enter your details below:</p>
+
+  <div class="row">
+    <div class="col">
+      <label for="weight">Weight (kg)</label>
+      <input type="number" id="weight" placeholder="e.g. 70">
+    </div>
+    <div class="col">
+      <label for="height">Height (cm)</label>
+      <input type="number" id="height" placeholder="e.g. 165">
+    </div>
+  </div>
+
+  <button id="calc-bmi" class="cta">Calculate BMI</button>
+  <p id="bmi-result" class="muted"></p>
+
+  <!-- Hidden Maintenance Button -->
+  <button id="toggle-maintenance" class="cta-small hidden">
+    🎯 I’ve reached my goal — show maintenance plan
+  </button>
+</section>
+
+<!-- ===== Maintenance Section ===== -->
+<section id="weight-maintenance" class="optional-section hidden">
+  <h2>🌿 Weight Maintenance & Long-Term Wellness</h2>
+  <p class="muted">
+    Congrats on reaching your goal! Let’s create a plan that keeps you there — strong, balanced, and consistent.
+  </p>
+
+  <form id="maintenance-form">
+    <div class="row">
+      <div class="col">
+        <label>Current weight (kg)</label>
+        <input type="number" name="current_weight" step="0.1">
+      </div>
+      <div class="col">
+        <label>Target maintenance range (kg)</label>
+        <input type="text" name="target_range" placeholder="e.g. 66–70">
+      </div>
+    </div>
+
+    <div class="section">
+      <label>Confidence in maintaining your weight?</label>
+      <select name="confidence">
+        <option value="">Select</option>
+        <option>Very confident</option>
+        <option>Somewhat confident</option>
+        <option>Need extra support</option>
+      </select>
+    </div>
+
+    <div class="section">
+      <label>Challenges that may affect maintenance?</label>
+      <textarea name="challenges" rows="3" placeholder="E.g., stress, travel, social eating..."></textarea>
+    </div>
+
+    <div class="section">
+      <label>Preferred follow-up frequency</label>
+      <select name="followup">
+        <option value="">Select</option>
+        <option>Weekly</option>
+        <option>Bi-weekly</option>
+        <option>Monthly</option>
+      </select>
+    </div>
+
+    <div class="actions">
+      <button type="button" id="maintenance-save" class="cta">Save Plan</button>
+      <button type="button" id="maintenance-cancel" class="link-btn">Close</button>
+    </div>
+  </form>
+</section>
+
+<!-- ===== Styles ===== -->
+<style>
+  :root {
+    --bg:#0b0b0c; --card:#0f1720; --muted:#9aa4b2; --accent:#00d4ff; --white:#ffffff;
+    --radius:14px; --gap:18px;
+  }
+
+  .bmi-section, .optional-section {
+    background: var(--card);
+    padding: 20px;
+    border-radius: var(--radius);
+    margin: 20px auto;
+    color: var(--white);
+    max-width: 800px;
+    transition: all 0.5s ease;
+  }
+
+  label { display:block; margin-bottom:6px; color:var(--white); }
+  input, select, textarea {
+    width:100%; padding:10px; border-radius:8px;
+    background:#0b1118; border:1px solid #1e2833;
+    color:var(--white);
+  }
+
+  .row { display:flex; gap:var(--gap); flex-wrap:wrap; }
+  .col { flex:1; min-width:150px; }
+  .muted { color:var(--muted); }
+
+  .cta, .cta-small {
+    background:linear-gradient(90deg, var(--accent), #7c3aed);
+    color:var(--bg);
+    border:none;
+    border-radius:10px;
+    padding:10px 18px;
+    margin-top:12px;
+    cursor:pointer;
+    font-weight:600;
+    transition:all 0.6s ease;
+  }
+
+  .cta:hover, .cta-small:hover {
+    color:var(--white);
+    transform:translateY(-3px);
+    box-shadow:0 8px 20px rgba(124,58,237,0.25);
+  }
+
+  .hidden { display:none; }
+
+  .optional-section.hidden {
+    opacity:0;
+    transform:translateY(-10px);
+    max-height:0;
+    overflow:hidden;
+    transition:all .5s ease;
+  }
+
+  .optional-section:not(.hidden) {
+    opacity:1;
+    transform:translateY(0);
+    max-height:1800px;
+  }
+
+  .actions {
+    display:flex; gap:10px; margin-top:12px;
+  }
+
+  .link-btn {
+    background:none; color:var(--accent);
+    border:none; cursor:pointer;
+    text-decoration:underline;
+  }
+</style>
+
+<!-- ===== Script ===== -->
+<script>
+  const calcBtn = document.getElementById('calc-bmi');
+  const result = document.getElementById('bmi-result');
+  const toggleBtn = document.getElementById('toggle-maintenance');
+  const section = document.getElementById('weight-maintenance');
+  const cancelBtn = document.getElementById('maintenance-cancel');
+
+  calcBtn.addEventListener('click', () => {
+    const w = parseFloat(document.getElementById('weight').value);
+    const h = parseFloat(document.getElementById('height').value) / 100;
+    if(!w || !h) {
+      result.textContent = "Please enter both weight and height.";
+      return;
+    }
+
+    const bmi = (w / (h * h)).toFixed(1);
+    result.textContent = `Your BMI is ${bmi}.`;
+
+    if(bmi >= 18.5 && bmi <= 24.5){
+      result.textContent += " ✅ You're within a healthy range!";
+      toggleBtn.classList.remove('hidden');
+      toggleBtn.scrollIntoView({behavior:'smooth'});
+    } else {
+      result.textContent += " ⚠️ Keep going — you're almost there!";
+      toggleBtn.classList.add('hidden');
+      section.classList.add('hidden');
+    }
+  });
+    section.classList.toggle('hidden');
+    section.scrollIntoView({behavior:'smooth'});
+  });
+
+  cancelBtn.addEventListener('click', () => {
+    section.classList.add('hidden');
+  });
+</script>
+
+
+
+<div id="bmiResult"></div>
+
+<!-- Underweight Management Plan -->
+<div id="underweightPlan" style="display:none; margin-top:20px;">
+  <h3>Healthy Weight Gain Plan</h3>
+  <p>Your BMI indicates you may be underweight. Here’s a gentle plan to help you reach a healthy weight:</p>
+  <ul>
+    <li>Eat nutrient-dense meals — include healthy fats (avocado, nuts, olive oil).</li>
+    <li>Increase protein intake to support muscle growth (eggs, fish, beans, lean meat).</li>
+    <li>Eat small, frequent meals throughout the day.</li>
+    <li>Pair meals with smoothies or milk-based drinks to boost calorie intake.</li>
+    <li>Include light resistance training to promote muscle over fat gain.</li>
+  </ul>
+  <p><strong>Tip:</strong> Progress is slow but steady — consistency matters more than volume.</p>
+</div>
+
+<!-- Healthy Range Maintenance Plan -->
+<div id="healthyPlan" style="display:none; margin-top:20px;">
+  <h3>Weight Maintenance Plan</h3>
+  <p>Great job! You’re within a healthy weight range. Here’s how to maintain your progress:</p>
+  <ul>
+    <li>Continue balanced meals — carbs, protein, fats in moderation.</li>
+    <li>Stay active 30 minutes daily — brisk walking, light jogging, or home exercises.</li>
+    <li>Monitor your weight monthly and adjust your intake if changes occur.</li>
+    <li>Hydrate and rest well to maintain metabolic balance.</li>
+  </ul>
+  <button id="showMaintenanceBtn">I’ve reached my goal – Show Maintenance Plan</button>
+</div>
+
+<!-- Overweight / Weight Loss Plan -->
+<div id="overweightPlan" style="display:none; margin-top:20px;">
+  <h3>Personalized Weight Loss Plan</h3>
+  <p>Your BMI indicates that you may benefit from a weight management plan:</p>
+  <ul>
+    <li>Identify your preferred approach:
+      <select id="dietPreference">
+        <option value="">Select an option</option>
+        <option>Intermittent Fasting</option>
+        <option>Keto</option>
+        <option>Plant-Based Diet</option>
+        <option>Calorie-Controlled Plan</option>
+        <option>Low-Carb Balanced Diet</option>
+      </select>
+    </li>
+    <li>Include high-fiber, protein-rich meals to stay full longer.</li>
+    <li>Engage in moderate exercise at least 4 times weekly.</li>
+    <li>Avoid crash diets — gradual, sustainable loss is healthiest.</li>
+  </ul>
+</div>
+
+<script>
+function calculateBMI() {
+  const weight = parseFloat(document.getElementById("weight").value);
+  const height = parseFloat(document.getElementById("height").value) / 100;
+  const bmi = (weight / (height * height)).toFixed(1);
+  const result = document.getElementById("bmiResult");
+  const underweightPlan = document.getElementById("underweightPlan");
+  const healthyPlan = document.getElementById("healthyPlan");
+  const overweightPlan = document.getElementById("overweightPlan");
+
+  // Hide all sections first
+  underweightPlan.style.display = "none";
+  healthyPlan.style.display = "none";
+  overweightPlan.style.display = "none";
+
+  if (bmi < 18.5) {
+    result.innerHTML = `<strong>Your BMI:</strong> ${bmi} — Underweight`;
+    underweightPlan.style.display = "block";
+  } else if (bmi >= 18.5 && bmi < 25) {
+    result.innerHTML = `<strong>Your BMI:</strong> ${bmi} — Healthy Range 🎉`;
+    healthyPlan.style.display = "block";
+  } else {
+    result.innerHTML = `<strong>Your BMI:</strong> ${bmi} — Overweight`;
+    overweightPlan.style.display = "block";
+  }
+}
+</script>
